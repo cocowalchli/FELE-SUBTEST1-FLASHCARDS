@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FELE 4.0 — Subtest 1 Flashcards (Enhanced Edition)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a1a2e;min-height:100vh}
+  header{background:linear-gradient(135deg,#1F3864,#1E6B72);color:#fff;padding:24px 32px;text-align:center}
+  header h1{font-size:1.8rem;margin-bottom:6px}
+  header p{opacity:.85;font-size:.95rem;margin-bottom:6px}
+  .edition-badge{display:inline-block;background:#B8860B;color:#fff;font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:12px;letter-spacing:.05em;margin-top:6px}
+  .controls{display:flex;gap:12px;justify-content:center;align-items:center;padding:20px;flex-wrap:wrap}
+  .btn{padding:10px 22px;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s}
+  .btn-primary{background:#1F3864;color:#fff} .btn-primary:hover{background:#2E75B6}
+  .btn-secondary{background:#fff;color:#1F3864;border:2px solid #1F3864} .btn-secondary:hover{background:#D6E4F0}
+  .btn-accent{background:#B8860B;color:#fff} .btn-accent:hover{background:#8a6508}
+  .btn-strategy{background:#1E6B72;color:#fff} .btn-strategy:hover{background:#145259}
+  .progress{text-align:center;font-size:.9rem;color:#555;margin-bottom:8px}
+  .progress-bar{width:100%;max-width:640px;margin:0 auto 20px;height:8px;background:#ddd;border-radius:4px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#1F3864,#1E6B72);transition:width .4s}
+  .filter-bar{display:flex;gap:8px;justify-content:center;padding:0 20px 16px;flex-wrap:wrap}
+  .filter-btn{padding:6px 14px;border-radius:20px;border:2px solid #ddd;cursor:pointer;font-size:.8rem;background:#fff;transition:all .2s}
+  .filter-btn.active{border-color:#1F3864;background:#D6E4F0;color:#1F3864;font-weight:600}
+  .filter-btn.strategy-filter.active{border-color:#1E6B72;background:#d0f0f2;color:#1E6B72}
+  .filter-btn.collision-filter.active{border-color:#B8860B;background:#fff3cd;color:#7a5800}
+  .card-container{perspective:1200px;width:100%;max-width:700px;margin:0 auto;padding:0 20px 30px}
+  .card{width:100%;min-height:340px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+  .card.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+  .front{background:#fff;border:3px solid #2E75B6}
+  .front.strategy-card{border-color:#1E6B72;background:#f0fafb}
+  .front.collision-card{border-color:#B8860B;background:#fffbf0}
+  .back{background:linear-gradient(135deg,#1F3864,#1E6B72);color:#fff;transform:rotateY(180deg)}
+  .back.strategy-back{background:linear-gradient(135deg,#145259,#1E6B72)}
+  .back.collision-back{background:linear-gradient(135deg,#5a3e00,#B8860B)}
+  .face-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:14px}
+  .front .face-label{color:#1F3864}
+  .front.strategy-card .face-label{color:#1E6B72}
+  .front.collision-card .face-label{color:#B8860B}
+  .back .face-label{color:rgba(255,255,255,.7)}
+  .card-term{font-size:1.3rem;font-weight:700;line-height:1.35;color:#1F3864}
+  .strategy-card .card-term{color:#1E6B72}
+  .collision-card .card-term{color:#7a5800}
+  .card-def{font-size:.96rem;line-height:1.65;color:rgba(255,255,255,.95)}
+  .comp-badge{font-size:.7rem;padding:4px 10px;border-radius:12px;font-weight:600;margin-bottom:16px}
+  .comp-badge.c1{background:#D6E4F0;color:#1F3864}
+  .comp-badge.c2{background:#fff3cd;color:#7a5800}
+  .comp-badge.c3{background:#d0f5e8;color:#166534}
+  .comp-badge.c4{background:#ede7f6;color:#4527a0}
+  .comp-badge.cs{background:#d0f0f2;color:#1E6B72}
+  .comp-badge.cc{background:#fff3cd;color:#7a5800}
+  .hint{font-size:.78rem;color:#888;margin-top:18px}
+  .score-section{text-align:center;padding:20px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .score-btn{padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:.85rem;transition:all .2s}
+  .know{background:#d4edda;color:#155724} .know:hover{background:#c3e6cb}
+  .review{background:#f8d7da;color:#721c24} .review:hover{background:#f5c6cb}
+  .stats{text-align:center;padding:10px 20px 24px;font-size:.85rem;color:#555;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+  .stat span{font-weight:700;color:#1F3864}
+  .nav{display:flex;gap:16px;justify-content:center;padding:0 20px 20px;flex-wrap:wrap}
+  .tip-box{max-width:700px;margin:0 auto 16px;padding:10px 20px;background:#fff3cd;border-left:4px solid #B8860B;border-radius:0 8px 8px 0;font-size:.84rem;color:#5a3e00;display:none}
+  .tip-box.visible{display:block}
+  .tip-box strong{color:#B8860B}
+  .keyboard-hint{text-align:center;font-size:.75rem;color:#aaa;padding:0 0 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>FELE 4.0 — Subtest 1 Flashcards</h1>
+  <p>Foundational Policies &amp; Practices of School Leadership &nbsp;|&nbsp; 70 Cards</p>
+  <span class="edition-badge">Enhanced Edition — with Strategy + Concept Collision Cards</span>
+</header>
+<div class="controls">
+  <button class="btn btn-primary" onclick="shuffleCards()">🔀 Shuffle</button>
+  <button class="btn btn-secondary" onclick="resetDeck()">↺ Reset</button>
+  <button class="btn btn-accent" onclick="reviewOnly()">⚑ Review Only</button>
+  <button class="btn btn-strategy" onclick="filterComp('strategy',document.querySelector('.strategy-filter'))">★ Strategy Mode</button>
+</div>
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterComp('all',this)">All (70)</button>
+  <button class="filter-btn" onclick="filterComp('1',this)">Comp 1 — Laws (20)</button>
+  <button class="filter-btn" onclick="filterComp('2',this)">Comp 2 — Fiscal (10)</button>
+  <button class="filter-btn" onclick="filterComp('3',this)">Comp 3 — Operations (10)</button>
+  <button class="filter-btn" onclick="filterComp('4',this)">Comp 4 — Data/Decision (10)</button>
+  <button class="filter-btn strategy-filter" onclick="filterComp('strategy',this)">📋 Test Strategy (10)</button>
+  <button class="filter-btn collision-filter" onclick="filterComp('collision',this)">★ Concept Collision (10)</button>
+</div>
+<div class="tip-box" id="tipBox"><strong>Strategy Mode active.</strong> These cards train you on <em>how to read Subtest 1 questions</em> — the legal sequences, distractor traps, and decision logic the FELE rewards. Use them the day before the exam.</div>
+<div class="progress" id="progressText">Card 1 of 70</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:1.4%"></div></div>
+<div class="card-container">
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="face front" id="cardFront">
+      <div class="face-label" id="faceLabel">Term / Concept</div>
+      <div class="comp-badge" id="compBadge"></div>
+      <div class="card-term" id="cardTerm"></div>
+      <div class="hint">Click to reveal &nbsp;|&nbsp; Space / Enter</div>
+    </div>
+    <div class="face back" id="cardBack">
+      <div class="face-label">Definition / Application</div>
+      <div class="card-def" id="cardDef"></div>
+    </div>
+  </div>
+</div>
+<div class="score-section">
+  <button class="score-btn know" onclick="markCard(true)">✓ I Know This</button>
+  <button class="score-btn review" onclick="markCard(false)">✗ Need Review</button>
+</div>
+<div class="stats">
+  <div>Known: <span id="knownCount">0</span></div>
+  <div>Review: <span id="reviewCount">0</span></div>
+  <div>Remaining: <span id="remainCount">70</span></div>
+</div>
+<div class="nav">
+  <button class="btn btn-secondary" onclick="prevCard()">← Prev</button>
+  <button class="btn btn-secondary" onclick="nextCard()">Next →</button>
+</div>
+<div class="keyboard-hint">Space / Enter = flip &nbsp;|&nbsp; ← → = navigate</div>
+<script>
+const allCards=[
+{comp:"1",front:"Rule 6A-10.081 — Florida Code of Ethics",back:"Obligations to: students (equity, protection, access to information/viewpoints), public (upholding laws, not misusing position), and profession (integrity, reporting violations). Deliberately restricting student viewpoints = violation."},
+{comp:"1",front:"Principles of Professional Conduct",back:"Florida's behavioral standards for educators — prohibit discrimination, restricting student access to information, exploiting students, and failing to maintain appropriate professional boundaries."},
+{comp:"1",front:"IDEA — Individuals with Disabilities Education Act",back:"Federal law guaranteeing students with disabilities a Free and Appropriate Public Education (FAPE) in the Least Restrictive Environment (LRE), implemented through a legally binding IEP."},
+{comp:"1",front:"Least Restrictive Environment (LRE)",back:"Students with disabilities must be educated with non-disabled peers to the maximum extent appropriate. Removal requires evidence that education in the general classroom CANNOT be achieved even WITH supplementary aids and services."},
+{comp:"1",front:"IEP — Individualized Education Program",back:"A legally binding written plan specifying services, goals, accommodations, and placement. All IEP services are legal entitlements — the school must provide them regardless of staffing challenges. Paraprofessional absent = secure a substitute immediately."},
+{comp:"1",front:"FAPE — Free and Appropriate Public Education",back:"Core IDEA guarantee — students with disabilities are entitled to special education and related services at no cost to families, designed to provide educational benefit in the least restrictive environment appropriate for that student."},
+{comp:"1",front:"FERPA — Family Educational Rights and Privacy Act",back:"Parents may access THEIR OWN child's records only. Records cannot be disclosed to other parents or third parties without consent. Staff access is on a need-to-know basis — limited to what is necessary for their specific role and task."},
+{comp:"1",front:"Title IX",back:"Prohibits sex-based discrimination in educational programs receiving federal funding. Schools must respond to reports of sexual harassment PROMPTLY, THOROUGHLY, and IMPARTIALLY — no formal written complaint required before the investigation begins."},
+{comp:"1",front:"Americans with Disabilities Act (ADA)",back:"Requires physical accessibility, program access, and reasonable accommodations. Immediate obligation: provide an equivalent, accessible alternative experience — NOT 'wait for the next renovation cycle.'"},
+{comp:"1",front:"Florida Consent Decree",back:"ELL rights in Florida: comprehensible instruction in all subject areas, ESOL services from qualified teachers, equal access to academic programs, native language support. Instruction must be delivered in a comprehensible form regardless of English proficiency."},
+{comp:"1",front:"Children's Internet Protection Act (CIPA)",back:"E-Rate/LSTA funded schools must implement: (1) technology protection measures AND (2) internet safety education programs for students. Both components are required — not just content filtering."},
+{comp:"1",front:"Mandatory Reporting (F.S. Chapter 39)",back:"Suspected abuse, neglect, or exploitation must be reported IMMEDIATELY to DCF or law enforcement. Never investigate first. Never notify parents first. Never delay. No exceptions — this is a non-negotiable legal obligation."},
+{comp:"1",front:"Behavioral Threat Assessment",back:"Required by Florida law when a student makes a credible threat. Must occur BEFORE other actions — before searches, before parental notification, before any other response. Determines nature of risk and appropriate intervention."},
+{comp:"1",front:"Section 504 Plan vs. IEP",back:"504 Plan (Rehab Act): accommodations only for students whose disability limits a major life activity but who don't qualify for SPED. IEP (IDEA): specialized instruction + services. IEPs carry more specific legal obligations and procedural requirements."},
+{comp:"1",front:"Due Process in Student Discipline",back:"Students must receive fair notice and opportunity to respond before significant disciplinary actions. Long-term removals of students with disabilities trigger IDEA protections including a manifestation determination review."},
+{comp:"1",front:"LRE Continuum of Services",back:"Least to most restrictive: general ed → co-taught → resource room → self-contained → separate school → residential. Placement must be individually determined by the IEP team. Cannot move to most restrictive without documenting why less restrictive options failed."},
+{comp:"1",front:"Supplementary Aids and Services (IDEA)",back:"Tools, services, and supports in the general education classroom to enable students with disabilities to succeed alongside non-disabled peers. Must be tried and documented as insufficient BEFORE a more restrictive placement can be justified."},
+{comp:"1",front:"FERPA — Need-to-Know Access for Staff",back:"Staff may access student records only when they have a legitimate educational interest — meaning they need that specific information to do their job. A staff member answering an attendance inquiry needs attendance records, not the student's full academic file."},
+{comp:"1",front:"Enrichment Programs & IEP Rights",back:"A student with a disability cannot be removed from any program (enrichment, athletics, electives, clubs) due to disability-related needs without first convening the IEP team to ensure appropriate accommodations are in place."},
+{comp:"1",front:"Code of Ethics — Resisting Pressure",back:"Ethical leadership requires applying consistent, established criteria to all decisions. Admitting a student who didn't qualify because of donor status or community pressure violates equity principles and Rule 6A-10.081. Explain the criteria and apply the process consistently."},
+{comp:"2",front:"Florida Education Finance Program (FEFP)",back:"Florida's K-12 funding formula: Base Student Allocation (BSA) × FTEs × Program Cost Factors × District Cost Differential + Required Local Effort. The BSA is the per-student baseline — the most testable FEFP component."},
+{comp:"2",front:"Base Student Allocation (BSA)",back:"The foundational per-FTE dollar amount in the FEFP formula — the starting point before all other adjustments. THE MOST FREQUENTLY TESTED FEFP component. Know this as the foundation of the formula."},
+{comp:"2",front:"Internal Accounts Procedures",back:"Four absolute rules: (1) NO personal accounts. (2) NO pre-signed checks. (3) ALL checks require at least two authorized signatures. (4) Deposits must be made promptly and intact — no deductions before depositing."},
+{comp:"2",front:"Dual-Signature Check Requirement",back:"Every check on a school internal account requires at least two authorized signatures. This dual-control requirement prevents fraud and ensures accountability. Pre-signed blank checks are never acceptable — even for convenience."},
+{comp:"2",front:"Title I Funds — Appropriate Use",back:"Improve instruction and academic achievement for educationally disadvantaged students. Appropriate: tutoring, extended learning time, instructional coaches, parent engagement. NOT appropriate: general supplies, athletics, facility construction, blanket salary supplements."},
+{comp:"2",front:"IDEA Part B Funds — Categorical Restriction",back:"Categorically restricted to services and supports specifically for students with IDENTIFIED disabilities. Cannot be used for general classroom supplies even if students with disabilities are present. Presence of a SWD does not make a general expense allowable."},
+{comp:"2",front:"Capital Outlay Millage",back:"Florida funding source designated for capital items: equipment, vehicles, and facilities improvements. Correct source for major equipment purchases like driver education vehicles. Not for academic programs or operational costs."},
+{comp:"2",front:"Perkins V (Carl D. Perkins Act)",back:"Federal funding specifically for Career and Technical Education (CTE) programs — CTE curriculum, equipment, professional development, and support services. Cannot be used for general academic purposes."},
+{comp:"2",front:"Equitable Resource Distribution",back:"All students — regardless of academic level or subgroup — deserve access to high-quality instruction. Concentrating experienced teachers in advanced courses denies equity to students in standard/remedial courses, who often have the greatest academic needs."},
+{comp:"2",front:"Purchase Approval Protocol",back:"Any expenditure requires PRIOR written authorization from the principal BEFORE the purchase. When a teacher purchases without approval, address the circumstance professionally while using it as a coaching opportunity — not simply deny payment."},
+{comp:"3",front:"Organizational Planning — First Step",back:"ALWAYS begin by defining desired outcomes BEFORE assigning roles, brainstorming steps, or analyzing resources. Purpose drives structure — outcomes first, then everything else follows."},
+{comp:"3",front:"Master Schedule as an Equity Tool",back:"The master schedule operationalizes equity by determining which students access which courses and teachers. A well-built schedule ensures elective conflicts do not prevent students from accessing core academic coursework."},
+{comp:"3",front:"School Safety — Access Control Priority",back:"The highest-priority security measure: controlling who enters through designated, attended entrances. Uncontrolled access through multiple unattended entrances is the most immediate threat — address this before all other security concerns."},
+{comp:"3",front:"MTSS / Response to Intervention (RTI)",back:"Tier 1 → Tier 2 → Tier 3 → SPED referral. ALL tiers must be implemented with progress monitoring before a special education referral can be made. Skipping tiers is a procedural violation."},
+{comp:"3",front:"Curriculum Adoption Process",back:"Begins with building a stakeholder team and training them on the needs assessment process FIRST — before data analysis, cost comparisons, or publisher submissions. The principal builds and prepares the team; the team drives the process."},
+{comp:"3",front:"Delegation in School Leadership",back:"Principals delegate to build organizational capacity, leverage staff expertise, and produce better outcomes through distributed leadership — NOT merely to reduce personal workload. Pair delegation with clear expectations and accountability."},
+{comp:"3",front:"Peer Coaching — Key Logistical Challenge",back:"Creating protected collaboration time within the existing schedule WITHOUT extending the workday. Without built-in time, coaching relationships cannot be sustained. This is the most testable logistical challenge — not pairing, proximity, or tracking."},
+{comp:"3",front:"Emergency Communication Protocol",back:"A designated communicator must be pre-assigned BEFORE emergencies occur. This person provides consistent, accurate updates during a crisis. Pre-assigning the role prevents confusion and ensures message accuracy."},
+{comp:"3",front:"Data Governance & Privacy",back:"Student data access must be limited to what staff need for their specific role (need-to-know). When individual data is not required, share only aggregate, non-identifiable data. Access should be proportional to the task."},
+{comp:"3",front:"Staff Assignment Best Practice",back:"Align responsibilities to individual areas of strength while providing development supports for growth areas. Produces better outcomes than equal distribution by seniority. Also requires distributing experienced teachers equitably across all student populations."},
+{comp:"4",front:"Program Effectiveness Evaluation",back:"Gold standard: compare student performance on standardized assessments BEFORE and AFTER program adoption. Provides objective, measurable evidence linked directly to the program change. Observations and teacher self-reports are useful but insufficient as primary evidence."},
+{comp:"4",front:"Change Management — Resistant Staff",back:"Two simultaneous required actions: (1) Reinforce implementation is NON-NEGOTIABLE for all staff. (2) Invite the teacher to identify what supports would help them transition. Hold the standard while differentiating support. Extending timelines or allowing alternatives undermines school-wide accountability."},
+{comp:"4",front:"Collaborative Goal-Setting Process",back:"Before stakeholders begin setting goals, present frameworks and strategies for effective goal-setting. This equips the team to engage productively. Goals must ultimately align with SBE policies and priorities — individual preferences alone cannot drive goals."},
+{comp:"4",front:"Continuous Improvement Cycle",back:"(1) Collect multiple data forms → (2) analyze collaboratively in data teams → (3) identify root causes → (4) implement research-based adjustments → (5) monitor results. Creates shared responsibility and evidence-based, adaptive practice."},
+{comp:"4",front:"Budget Prioritization Principle",back:"When resources are limited, highest-priority expenditures most directly impact student academic learning — especially for highest-need students. Facilities, equipment, and teacher workload concerns are secondary to direct instructional support."},
+{comp:"4",front:"Leadership Transition Strategy",back:"New leaders MUST first establish collaborative relationships with all stakeholder groups to build trust and shared ownership. Presenting a pre-made plan or immediately implementing changes — even research-based ones — undermines the collective commitment needed for sustained improvement."},
+{comp:"4",front:"Seeking Feedback for Leadership Growth",back:"Most direct improvement method: survey staff to collect specific feedback about what went wrong. Self-reflection and reading are valuable but cannot replace direct data from those who experienced the process."},
+{comp:"4",front:"Vision to Practice Translation",back:"Abstract mission/vision becomes actionable only through targeted PD that EXPLICITLY connects the vision to specific instructional practices and behavioral expectations. Posting, delegation, and announcements are insufficient without this direct translation."},
+{comp:"4",front:"Action Plan — Primary Consideration",back:"Action plans must ensure school goals align with State Board of Education policies and priorities. This alignment ensures legal compliance, access to appropriate resources, and accountability to state-level improvement expectations."},
+{comp:"4",front:"Monitoring School Improvement",back:"Most comprehensive approach: regular data review cycles analyzing MULTIPLE data sources (assessment, observation, attendance, climate surveys) against defined improvement targets. Single-measure tracking or isolated observations are insufficient."},
+{comp:"strategy",front:"Subtest 1: The Legal Sequence Principle",back:"The FELE tests whether you know the required ORDER of actions under the law. Mandatory reporting → IMMEDIATE (no investigation first). Threat → threat assessment FIRST. IEP change → IEP team review FIRST. Any answer that skips the required legal sequence is wrong."},
+{comp:"strategy",front:"The 'Investigate Before Reporting' Trap",back:"Any answer suggesting you investigate or gather more evidence BEFORE reporting suspected abuse to DCF is ALWAYS WRONG. Chapter 39 is immediate and non-negotiable. The moment there is reasonable suspicion, you report. No investigation, no parent notification, no delay."},
+{comp:"strategy",front:"The 'Notify Parents Before DCF' Trap",back:"Any answer suggesting you notify parents or give the family a chance to explain BEFORE contacting DCF is ALWAYS WRONG — and is itself a violation. In some abuse cases, parental notification could endanger the child. Report first. Period."},
+{comp:"strategy",front:"The 'Skip the IEP Review' Trap",back:"Any answer that removes, changes, or restricts a student with a disability's program without first convening the IEP team is ALWAYS WRONG. Applies to enrichment, electives, athletics, and classroom placement. The IEP team process is non-negotiable before any exclusionary action."},
+{comp:"strategy",front:"The 'IDEA Funds for General Needs' Trap",back:"Any answer that uses IDEA Part B funds for general classroom purposes — even when students with disabilities are present — is ALWAYS WRONG. IDEA Part B is categorically restricted to services for identified SWDs only. Presence of a SWD does not make a general expense allowable."},
+{comp:"strategy",front:"The 'Pre-Sign Checks / Personal Account' Trap",back:"Any answer involving pre-signed checks, a single signature, or using a personal/sponsor account for school funds is ALWAYS WRONG. Internal accounts rules are absolute: two authorized signatures, no pre-signing, intact deposits to school accounts only."},
+{comp:"strategy",front:"The 'Present Plan First' Trap",back:"Any answer where a new leader immediately presents a pre-made improvement plan — even research-based — is ALMOST ALWAYS WRONG. Leadership transitions require building collaborative relationships with stakeholders BEFORE presenting plans or implementing changes."},
+{comp:"strategy",front:"The 'Define Roles Before Outcomes' Trap",back:"Any answer that assigns roles, brainstorms steps, or analyzes resources BEFORE defining desired outcomes is ALMOST ALWAYS WRONG. Effective planning always starts with outcomes. The FELE consistently tests this: outcomes first, then roles/resources."},
+{comp:"strategy",front:"Anchor to the Principal's Legal Obligation",back:"Subtest 1 tests what a school leader is LEGALLY OBLIGATED to do — not what might be kind or efficient. Before answering, ask: 'What does the law require here?' The answer that fulfills a legal obligation usually wins over the answer that seems more helpful or diplomatic."},
+{comp:"strategy",front:"Subtest 1's Core Bias",back:"The exam rewards leaders who: (1) follow the law's required sequence precisely, (2) protect students immediately before all other considerations, (3) keep categorical funds strictly restricted, and (4) build collaboration before imposing plans. Internalize these four and distractor elimination becomes fast."},
+{comp:"collision",front:"IDEA + Mandatory Reporting: Does disability change reporting obligations?",back:"NO. Disability status does not exempt a student from abuse reporting protections. Chapter 39 applies regardless of disability. Report to DCF IMMEDIATELY — then address the IEP and behavior supports separately. Never conflate the two obligations or let one delay the other."},
+{comp:"collision",front:"FERPA + Title IX: Can investigators access student records?",back:"Yes — but proportionally. A Title IX investigation = legitimate educational interest under FERPA, allowing limited access. However, share only what is directly necessary (e.g., relevant discipline history). Mental health records or unrelated files require separate justification or consent."},
+{comp:"collision",front:"IDEA + LRE + Teacher Request: Can a teacher trigger a placement change?",back:"No. A teacher's request alone is insufficient. IDEA requires convening the IEP team, reviewing supplementary aids and services, and documenting why the general classroom cannot work even WITH supports. The team process is non-negotiable before any placement change."},
+{comp:"collision",front:"Title IX + Retaliation: Can the accused shape the investigation?",back:"No. Removing the student from the team at the coach's request = retaliation (a separate Title IX violation). Mediation is not a substitute for a Title IX investigation involving harassment. The investigation proceeds regardless of the accused's characterization of the complainant."},
+{comp:"collision",front:"Title I + IDEA + Same Interventionist: How do you fund it legally?",back:"Both are categorically restricted. Allocate costs proportionally — Title I funds for services to at-risk students, IDEA funds only for services to identified SWDs. Track which students receive which services and fund from the correct source. Cannot blend without tracking."},
+{comp:"collision",front:"FEFP + Budget Cuts + Equity: What gets priority?",back:"After legally mandated services, direct remaining discretionary resources toward direct instructional support for the highest-need students. Equal distribution across departments is not equitable — students with the greatest needs should receive proportionally more resource attention."},
+{comp:"collision",front:"MTSS + Mandatory Reporting: Two obligations at once?",back:"Both are independent and both are immediate. Report to DCF immediately (Chapter 39). Proceed with the SPED evaluation process simultaneously. Neither obligation pauses for the other. They run in parallel — one does not wait for the other to be resolved."},
+{comp:"collision",front:"Safety Emergency + Communication Failure: What comes first?",back:"Physical safety is always first. Evacuate and contact emergency services IMMEDIATELY — never wait for a communication system or district authorization before acting on a life-safety threat. Once students and staff are safe, use backup channels to communicate. Safety → communication, always."},
+{comp:"collision",front:"Change Management + Progressive Discipline: After two informal talks?",back:"Document both conversations, reinforce the non-negotiable expectation, communicate the next steps in progressive discipline. Informal talk without documentation does not constitute progressive discipline. Sequence: talk → document → monitor → PIP → formal action."},
+{comp:"collision",front:"Goal-Setting + SBE Alignment + Stakeholder Input: How do you honor both?",back:"Both are required simultaneously. Acknowledge stakeholder-proposed goals, then explicitly facilitate discussion connecting each goal to SBE priorities — revising goals that cannot be aligned. Rejecting all goals = no buy-in. Accepting misaligned goals = non-compliant plans. Facilitate alignment between the two."},
+];
+
+let deck=[...allCards],current=0,known=new Set(),toReview=new Set(),flipped=false,activeFilter='all';
+const compLabels={"1":"Competency 1 — Laws & Ethics","2":"Competency 2 — Fiscal","3":"Competency 3 — Operations","4":"Competency 4 — Data/Decision","strategy":"★ Test Strategy","collision":"★ Concept Collision"};
+const compBadgeClass={"1":"c1","2":"c2","3":"c3","4":"c4","strategy":"cs","collision":"cc"};
+
+function render(){
+  const c=deck[current];
+  const frontEl=document.getElementById('cardFront');
+  const backEl=document.getElementById('cardBack');
+  document.getElementById('cardTerm').textContent=c.front;
+  document.getElementById('cardDef').textContent=c.back;
+  document.getElementById('compBadge').textContent=compLabels[c.comp]||`Competency ${c.comp}`;
+  document.getElementById('compBadge').className='comp-badge '+(compBadgeClass[c.comp]||'c1');
+  frontEl.className='face front';backEl.className='face back';
+  document.getElementById('card').classList.remove('flipped');flipped=false;
+  if(c.comp==='strategy'){frontEl.classList.add('strategy-card');backEl.classList.add('strategy-back');document.getElementById('faceLabel').textContent='Test Strategy';}
+  else if(c.comp==='collision'){frontEl.classList.add('collision-card');backEl.classList.add('collision-back');document.getElementById('faceLabel').textContent='Concept Collision';}
+  else{document.getElementById('faceLabel').textContent='Term / Concept';}
+  const pct=Math.round(((current+1)/deck.length)*100);
+  document.getElementById('progressText').textContent=`Card ${current+1} of ${deck.length}`;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('knownCount').textContent=known.size;
+  document.getElementById('reviewCount').textContent=toReview.size;
+  document.getElementById('remainCount').textContent=deck.length-known.size-toReview.size;
+  document.getElementById('tipBox').classList.toggle('visible',activeFilter==='strategy'||c.comp==='strategy');
+}
+function flipCard(){flipped=!flipped;document.getElementById('card').classList.toggle('flipped',flipped);}
+function nextCard(){current=(current+1)%deck.length;render();}
+function prevCard(){current=(current-1+deck.length)%deck.length;render();}
+function markCard(isKnown){const id=deck[current].front;if(isKnown){known.add(id);toReview.delete(id);}else{toReview.add(id);known.delete(id);}nextCard();}
+function shuffleCards(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}current=0;render();}
+function resetDeck(){deck=filterDeck(activeFilter);current=0;known=new Set();toReview=new Set();render();}
+function reviewOnly(){const rev=deck.filter(c=>toReview.has(c.front));if(rev.length===0){alert('No cards marked for review yet!');return;}deck=rev;current=0;render();}
+function filterDeck(comp){return comp==='all'?[...allCards]:allCards.filter(c=>c.comp===comp);}
+function filterComp(comp,btn){activeFilter=comp;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');deck=filterDeck(comp);current=0;known=new Set();toReview=new Set();render();}
+document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard();}else if(e.key==='ArrowRight')nextCard();else if(e.key==='ArrowLeft')prevCard();});
+render();
+</script>
+</body>
+</html>
